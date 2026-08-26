@@ -15,8 +15,7 @@ Un **repo Git** = un **marketplace** (un `marketplace.json`). Dedans, **plusieur
 plugins/
   starter/                           ← plugin A
     .claude-plugin/plugin.json
-    skills/<nom>/SKILL.md            ← process d'équipe
-    commands/<nom>.md                ← slash command (optionnel)
+    skills/<nom>/SKILL.md            ← process d'équipe (défaut : user-invoked)
     agents/<nom>.md                  ← sous-agent (optionnel)
     hooks/hooks.json                 ← entrypoint des hooks (optionnel)
     .mcp.json                        ← connecteurs MCP, racine du plugin (optionnel)
@@ -24,6 +23,8 @@ plugins/
     .claude-plugin/plugin.json
     skills/…
 ```
+
+Process d'équipe = **skill** avec `disable-model-invocation: true`, pas un fichier dans `commands/`. L'humain tape `/<plugin>:<skill>` ; le modèle ne le lance pas tout seul. `commands/` = slash plat, sans dossier `references/` — à éviter pour un process partagé.
 
 `hooks/hooks.json` est l'entrypoint : les scripts vivent à côté (`hooks/scripts/…`), pas un dossier libre.
 

@@ -1,26 +1,27 @@
 # Règles qualité — skills d'équipe
 
-## Description (frontmatter)
+## Invocation (défaut)
 
-- **Anglais**, model-facing : une branche déclencheur par cas distinct (nouveau plugin, ajouter skill, packager existant).
-- Front-load le premier mot du domaine (`plugin`, `scaffold`, `package`).
-- Le corps du skill peut rester en français.
+Un process d'équipe est un **skill user-invoked**, pas une `commands/*.md`.
+
+```yaml
+---
+name: kebab-case-unique
+description: One-line summary a human reads in the slash menu.
+disable-model-invocation: true
+---
+```
+
+- L'humain tape `/<plugin>:<skill>`. Le modèle ne l'appelle pas tout seul : zéro charge de contexte tant qu'on ne l'invoque pas, et personne ne lance le process par accident.
+- `description` = une ligne pour un humain. Pas de liste de triggers.
+- **Model-invoked** (omettre `disable-model-invocation`) seulement si le modèle peut utilement l'attraper tout seul. Test : _le modèle irait-il chercher ça sans qu'on le lui demande ?_ Sinon, user-invoked.
+- `commands/` : slash plat, sans `references/` ni dossier. Ne pas y mettre un process d'équipe.
 
 ## Un skill = un process d'équipe
 
 - Un skill couvre **un** process reproductible (ex. « ouvrir une PR client », pas « tout le delivery »).
 - Si deux personnes doivent obtenir la même sortie → skill d'équipe dans le plugin.
 - Préférences perso → hors plugin.
-
-## Frontmatter minimal
-
-```yaml
-name: kebab-case-unique
-description: >
-  English triggers only. One branch per distinct use case.
-```
-
-Pas d'autres clés sauf besoin explicite (`disable-model-invocation: true` pour skills main-only).
 
 ## Secrets et données sensibles
 
@@ -37,9 +38,9 @@ Pas d'autres clés sauf besoin explicite (`disable-model-invocation: true` pour 
 Chaque branche du skill se termine par une checklist binaire :
 
 - [ ] Fichiers créés aux bons chemins
-- [ ] `marketplace.json` et `plugin.json` valides JSON
+- [ ] `marketplace.json` et `plugin.json` valides JSON, `version` alignée
 - [ ] `name` cohérents entre manifests et dossiers
-- [ ] SKILL.md avec frontmatter `name` + `description`
+- [ ] SKILL.md avec frontmatter `name` + `description` + invocation tranchée
 - [ ] README mis à jour si install ou onboarding change
 - [ ] Aucun secret committé
 

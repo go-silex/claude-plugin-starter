@@ -1,12 +1,7 @@
 ---
 name: create-plugin
-description: >-
-  Scaffold or extend a Claude team plugin: create marketplace.json and plugin.json,
-  add a skill to an existing plugin, package existing Drive or vault commands into
-  skills/<name>/SKILL.md, migrate .claude/commands into a versioned team plugin.
-  Triggers: create a Claude plugin, scaffold marketplace.json / plugin.json, add a
-  skill to an existing plugin, package existing skills into a plugin, migrate
-  Drive/vault commands into a team plugin.
+description: Scaffold or extend a team plugin, or package existing Drive/vault skills into one.
+disable-model-invocation: true
 ---
 
 # create-plugin
@@ -60,14 +55,14 @@ Une seule branche par invocation. Confirmer le cas avec l'utilisateur si ambigu.
 
 1. **Localiser** le repo : lire `.claude-plugin/marketplace.json` et le `plugin.json` du plugin cible.
 2. **Nommer** le skill en kebab-case unique sous `plugins/<plugin>/skills/<nom>/`.
-3. **Créer** `SKILL.md` avec frontmatter `name` + `description` (EN, branches déclencheurs distinctes).
-4. **Rédiger** le corps FR : étapes ordonnées, critères de fin vérifiables, références disclosed si > ~80 lignes.
+3. **Créer** `SKILL.md` avec frontmatter `name`, `description` (une ligne, human-facing), `disable-model-invocation: true` par défaut.
+4. **Rédiger** le corps FR : étapes ordonnées, critères de fin vérifiables, références disclosed si > ~80 lignes. Pas de liste de triggers dans la description.
 5. **Vérifier** qu'aucun skill homonyme n'existe déjà dans le plugin.
 
 ### Critères de fin
 
 - [ ] Dossier `skills/<nom>/SKILL.md` créé au bon emplacement
-- [ ] Frontmatter `name` correspond au dossier ; `description` en anglais avec branches
+- [ ] Frontmatter : `name` = dossier, `description` une ligne, `disable-model-invocation: true` sauf si le modèle doit l'appeler tout seul
 - [ ] Un skill = un process d'équipe (`references/quality.md`)
 - [ ] Pas de doublon avec un skill Drive/vault portant le même rôle
 - [ ] JSON des manifests inchangé sauf si nouveau plugin ajouté au marketplace (alors mettre à jour `plugins[]`)
@@ -81,9 +76,9 @@ Une seule branche par invocation. Confirmer le cas avec l'utilisateur si ambigu.
 1. **Inventorier** les commandes source : `.claude/commands/*.md` (Drive, vault SharePoint, ou copie locale).
 2. **Sélectionner** 2–3 process d'équipe prioritaires (pas toute la bibliothèque).
 3. **Pour chaque commande retenue** :
-   - Créer `plugins/<plugin>/skills/<nom>/SKILL.md`
+   - Créer `plugins/<plugin>/skills/<nom>/SKILL.md` (pas `commands/`)
    - Migrer le contenu utile ; réécrire en étapes + critères de fin
-   - Frontmatter : `name` + `description` EN (branches si plusieurs cas)
+   - Frontmatter : `name` + `description` une ligne + `disable-model-invocation: true`
    - Extraire le détail long vers `references/` si nécessaire
 4. **Marquer** la source Drive/vault comme deprecated ou la retirer (une seule source de vérité).
 5. **Mettre à jour** le README si de nouveaux skills changent l'onboarding.

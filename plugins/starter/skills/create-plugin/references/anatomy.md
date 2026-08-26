@@ -69,13 +69,14 @@ Corps : étapes ordonnées, critères de fin vérifiables, références disclose
 
 | | Fichier | Rôle |
 |---|---|---|
-| **Skill** | `skills/<nom>/SKILL.md` | Process que l'équipe exécute pareil |
-| **Command** | `commands/<nom>.md` | Slash command |
+| **Skill user-invoked** | `skills/<nom>/SKILL.md` + `disable-model-invocation: true` | Process d'équipe. L'humain tape `/<plugin>:<skill>`. **Défaut.** |
+| **Skill model-invoked** | même fichier, sans le flag | Le modèle peut l'attraper tout seul. Rare. |
+| **Command** | `commands/<nom>.md` | Slash plat, sans `references/`. Ne pas y mettre un process d'équipe. |
 | **Agent** | `agents/<nom>.md` | Sous-tâche, contexte vierge |
 | **Hook** | `hooks/hooks.json` | Entrypoint : événements → scripts à côté |
 | **MCP** | `.mcp.json` | Connecteurs, à la racine du plugin |
 
-Tout sauf skills est optionnel. Un plugin d'équipe commence souvent par des skills seuls. Ne pas créer de dossier `hooks/` sans `hooks.json`.
+Tout sauf un premier skill est optionnel. Ne pas créer de dossier `hooks/` sans `hooks.json`.
 
 ## Install
 
