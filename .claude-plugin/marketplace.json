@@ -6,6 +6,7 @@
   "plugins": [
     {
       "name": "starter",
+      "version": "1.0.0",
       "description": "Socle : skill create-plugin + place pour vos process d'équipe.",
       "source": "./plugins/starter",
       "category": "workflow"

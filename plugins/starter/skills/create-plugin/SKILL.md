@@ -107,4 +107,4 @@ claude plugin marketplace add <org>/<repo>
 claude plugin install <plugin>@<marketplace> --scope user
 ```
 
-Tester `/create-plugin` ou le nouveau skill sur une machine hors vault client.
+Tester `/<plugin>:create-plugin` (ex. `/starter:create-plugin`) sur une machine hors vault client.

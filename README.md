@@ -38,9 +38,9 @@ claude plugin marketplace add go-silex/claude-plugin-starter
 claude plugin install starter@team-plugins --scope user
 ```
 
-`--scope user` installe pour votre compte, sans toucher au vault d'entreprise. Vérifiez que `/create-plugin` répond.
+`--scope user` installe pour votre compte, sans toucher au vault d'entreprise. Vérifiez que **`/starter:create-plugin`** répond (les skills de plugin sont namespacées : `/<plugin>:<skill>`).
 
-Après fork : remplacez `go-silex/claude-plugin-starter`, `team-plugins` et `starter` par vos identifiants.
+Après fork : remplacez `go-silex/claude-plugin-starter`, `team-plugins` et `starter` par vos identifiants. Le slash devient `/<votre-plugin>:create-plugin`.
 
 ## 4. Public vs privé + GitHub Connect
 
@@ -49,7 +49,7 @@ Après fork : remplacez `go-silex/claude-plugin-starter`, `team-plugins` et `sta
 
 ## 5. Créer ou packager des skills
 
-Demandez à Claude : **`/create-plugin`**. Le skill guide trois cas :
+Demandez à Claude : **`/starter:create-plugin`**. Le skill guide trois cas :
 
 1. Nouveau marketplace + plugin from scratch
 2. Ajouter un skill à un plugin existant
@@ -61,6 +61,7 @@ Commencez par **2–3 skills d'équipe**, pas toute la bibliothèque.
 
 - **1 owner** par plugin (revue, merge, releases)
 - Changements via **PR**, pas d'édition directe sur main
+- **`version`** dans `plugin.json` **et** dans l'entrée `plugins[]` du marketplace (`"version": "1.0.0"`). Les utilisateurs ne reçoivent la mise à jour que si ce champ change : bumper à chaque release (1.0.1, 1.1.0…).
 - **Auto-update** : l'équipe récupère les versions sans recopier à la main
 - **Revue mensuelle** : retirer les skills mortes ou doublons Drive
 
