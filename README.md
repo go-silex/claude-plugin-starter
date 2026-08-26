@@ -33,7 +33,7 @@ Après fork : remplacez `go-silex/claude-plugin-starter`, `team-plugins` et `sta
 ## 4. Public vs privé + GitHub Connect
 
 - **Public** (ce repo) = pédagogie et template. Pas vos process clients.
-- **Privé** (votre fork) = plugin métier VU. Git obligatoire pour les plugins : repo privé + connecteur Git / GitHub Connect (DSI) si le vault reste SharePoint.
+- **Privé** (votre fork) = vos process métier. Git obligatoire pour les plugins : repo privé + connecteur Git / GitHub Connect (DSI) si le vault reste SharePoint.
 
 ## 5. Créer ou packager des skills
 
@@ -65,7 +65,7 @@ En cas de doute : si un collègue doit obtenir le même résultat, ça va dans l
 
 ## 8. Onboarding équipe
 
-Pour pré-installer le marketplace sur les postes (comme Academy s3-m01), ajoutez dans `.claude/settings.json` du projet ou du repo template :
+Pour pré-installer le marketplace sur les postes, ajoutez dans `.claude/settings.json` du projet :
 
 ```json
 {
