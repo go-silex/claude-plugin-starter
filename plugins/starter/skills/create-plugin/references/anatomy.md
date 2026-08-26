@@ -1,20 +1,24 @@
 # Anatomie d'un plugin d'équipe
 
-## Arbre minimal
+## Arbre
+
+Un repo = **un marketplace**, `plugins[]` autant de plugins que nécessaire.
 
 ```
 mon-marketplace/                     ← racine du repo Git
 ├── .claude-plugin/
-│   └── marketplace.json             ← catalogue : name, version, owner, plugins[]
+│   └── marketplace.json             ← catalogue : name, owner, plugins[]
 ├── plugins/
-│   └── mon-plugin/
+│   ├── mon-plugin/                  ← plugin A
+│   │   ├── .claude-plugin/
+│   │   │   └── plugin.json
+│   │   ├── skills/<nom>/SKILL.md    ← process invocable
+│   │   ├── agents/<nom>.md          ← sous-agent (optionnel)
+│   │   └── hooks/hooks.json         ← scripts sur une action (optionnel)
+│   └── autre-plugin/                ← plugin B, même catalogue
 │       ├── .claude-plugin/
-│       │   └── plugin.json          ← identité : name, description, author
+│       │   └── plugin.json
 │       └── skills/
-│           └── mon-skill/
-│               ├── SKILL.md         ← process invocable (/mon-skill)
-│               └── references/      ← (optionnel) docs consultées à la demande
-│                   └── ...
 ├── README.md
 ├── LICENSE
 └── .gitignore
@@ -28,9 +32,9 @@ mon-marketplace/                     ← racine du repo Git
 | `version` | Semver du catalogue |
 | `description` | Résumé humain |
 | `owner` | Équipe responsable |
-| `plugins[]` | Liste des plugins hébergés dans ce repo |
-| `plugins[].name` | Identifiant du plugin |
-| `plugins[].source` | Chemin relatif vers le dossier plugin (`./plugins/starter`) |
+| `plugins[]` | Liste des plugins **de ce repo** — un marketplace, N plugins |
+| `plugins[].name` | Identifiant du plugin (`starter`, `ops`, …) |
+| `plugins[].source` | Chemin relatif (`./plugins/starter`) |
 | `plugins[].category` | Catégorie Claude (`workflow`, `productivity`, …) |
 
 ## plugin.json
@@ -55,11 +59,21 @@ description: >
 
 Corps : étapes ordonnées, critères de fin vérifiables, références disclosed si le skill dépasse ~80 lignes.
 
-## Install (rappel)
+## Skills, agents, hooks
+
+| | Rôle | Quand |
+|---|---|---|
+| **Skill** | Process que l'équipe exécute pareil | La sortie doit être identique |
+| **Agent** | Sous-tâche, contexte vierge | Déléguer (review, recherche, rôle) |
+| **Hook** | Script déclenché par une action | Garde-fou (secrets, frontmatter) au moment où ça arrive |
+
+Agents et hooks sont optionnels. Un plugin d'équipe commence souvent par des skills seuls.
+
+## Install
 
 ```
-claude plugin marketplace add <org>/<repo>
+claude plugin marketplace add <org>/<repo>          # une fois
 claude plugin install <plugin>@<marketplace> --scope user
 ```
 
-Après fork : remplacer org/repo, marketplace name et plugin name partout (README, settings, docs internes).
+Chaque plugin du catalogue s'installe séparément. Après fork : remplacer org/repo, marketplace name et plugin names partout.

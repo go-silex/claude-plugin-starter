@@ -8,14 +8,22 @@ Les skills dans le Drive ou SharePoint sont éditables par tous : copies diverge
 
 ## 2. Anatomie
 
+Un **repo Git** = un **marketplace** (catalogue). Dedans, **plusieurs plugins**. Chaque plugin a ses skills, et optionnellement des agents et des hooks.
+
 ```
-.claude-plugin/marketplace.json    ← catalogue (nom du marketplace, liste des plugins)
-plugins/<nom>/
-  .claude-plugin/plugin.json       ← identité du plugin
-  skills/<nom-skill>/SKILL.md      ← un process d'équipe par skill
+.claude-plugin/marketplace.json      ← catalogue : liste des plugins
+plugins/
+  starter/                           ← plugin A
+    .claude-plugin/plugin.json
+    skills/<nom>/SKILL.md            ← process d'équipe
+    agents/<nom>.md                  ← sous-agent (optionnel)
+    hooks/hooks.json                 ← scripts sur une action (optionnel)
+  autre-plugin/                      ← plugin B, même marketplace
+    .claude-plugin/plugin.json
+    skills/…
 ```
 
-Le marketplace référence un ou plusieurs plugins ; chaque plugin contient des skills invocables (`/nom-skill`).
+On ajoute le marketplace **une fois**. Chaque plugin s'installe à part : `claude plugin install starter@team-plugins`, puis `autre-plugin@team-plugins`.
 
 ## 3. Installer
 
@@ -52,7 +60,7 @@ Commencez par **2–3 skills d'équipe**, pas toute la bibliothèque.
 - **Auto-update** : l'équipe récupère les versions sans recopier à la main
 - **Revue mensuelle** : retirer les skills mortes ou doublons Drive
 
-Un plugin sans owner pourrit.
+Sans owner, plus personne ne relit : le plugin cesse d'être une source de vérité.
 
 ## 7. Frontière équipe vs perso
 
