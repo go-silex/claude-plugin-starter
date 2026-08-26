@@ -13,8 +13,12 @@ mon-marketplace/                     ← racine du repo Git
 │   │   ├── .claude-plugin/
 │   │   │   └── plugin.json
 │   │   ├── skills/<nom>/SKILL.md    ← process invocable
+│   │   ├── commands/<nom>.md        ← slash command (optionnel)
 │   │   ├── agents/<nom>.md          ← sous-agent (optionnel)
-│   │   └── hooks/hooks.json         ← scripts sur une action (optionnel)
+│   │   ├── hooks/
+│   │   │   ├── hooks.json           ← entrypoint (obligatoire si hooks)
+│   │   │   └── scripts/…            ← scripts appelés par hooks.json
+│   │   └── .mcp.json                ← MCP, racine du plugin (optionnel)
 │   └── autre-plugin/                ← plugin B, même catalogue
 │       ├── .claude-plugin/
 │       │   └── plugin.json
@@ -23,6 +27,8 @@ mon-marketplace/                     ← racine du repo Git
 ├── LICENSE
 └── .gitignore
 ```
+
+Tous les composants (`skills/`, `commands/`, `agents/`, `hooks/`, `.mcp.json`) sont à la **racine du plugin**, pas dans `.claude-plugin/`.
 
 ## marketplace.json
 
@@ -59,15 +65,17 @@ description: >
 
 Corps : étapes ordonnées, critères de fin vérifiables, références disclosed si le skill dépasse ~80 lignes.
 
-## Skills, agents, hooks
+## Composants du plugin
 
-| | Rôle | Quand |
+| | Fichier | Rôle |
 |---|---|---|
-| **Skill** | Process que l'équipe exécute pareil | La sortie doit être identique |
-| **Agent** | Sous-tâche, contexte vierge | Déléguer (review, recherche, rôle) |
-| **Hook** | Script déclenché par une action | Garde-fou (secrets, frontmatter) au moment où ça arrive |
+| **Skill** | `skills/<nom>/SKILL.md` | Process que l'équipe exécute pareil |
+| **Command** | `commands/<nom>.md` | Slash command |
+| **Agent** | `agents/<nom>.md` | Sous-tâche, contexte vierge |
+| **Hook** | `hooks/hooks.json` | Entrypoint : événements → scripts à côté |
+| **MCP** | `.mcp.json` | Connecteurs, à la racine du plugin |
 
-Agents et hooks sont optionnels. Un plugin d'équipe commence souvent par des skills seuls.
+Tout sauf skills est optionnel. Un plugin d'équipe commence souvent par des skills seuls. Ne pas créer de dossier `hooks/` sans `hooks.json`.
 
 ## Install
 

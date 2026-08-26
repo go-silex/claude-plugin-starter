@@ -8,20 +8,24 @@ Les skills dans le Drive ou SharePoint sont éditables par tous : copies diverge
 
 ## 2. Anatomie
 
-Un **repo Git** = un **marketplace** (catalogue). Dedans, **plusieurs plugins**. Chaque plugin a ses skills, et optionnellement des agents et des hooks.
+Un **repo Git** = un **marketplace** (un `marketplace.json`). Dedans, **plusieurs plugins**. Chaque plugin suit l'arbre Claude Code :
 
 ```
-.claude-plugin/marketplace.json      ← catalogue : liste des plugins
+.claude-plugin/marketplace.json
 plugins/
   starter/                           ← plugin A
     .claude-plugin/plugin.json
     skills/<nom>/SKILL.md            ← process d'équipe
+    commands/<nom>.md                ← slash command (optionnel)
     agents/<nom>.md                  ← sous-agent (optionnel)
-    hooks/hooks.json                 ← scripts sur une action (optionnel)
+    hooks/hooks.json                 ← entrypoint des hooks (optionnel)
+    .mcp.json                        ← connecteurs MCP, racine du plugin (optionnel)
   autre-plugin/                      ← plugin B, même marketplace
     .claude-plugin/plugin.json
     skills/…
 ```
+
+`hooks/hooks.json` est l'entrypoint : les scripts vivent à côté (`hooks/scripts/…`), pas un dossier libre.
 
 On ajoute le marketplace **une fois**. Chaque plugin s'installe à part : `claude plugin install starter@team-plugins`, puis `autre-plugin@team-plugins`.
 
