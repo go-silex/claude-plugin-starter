@@ -6,6 +6,8 @@ Dans les commandes, `outil` désigne le chemin absolu de `scripts/plugin.py` dan
 
 ## Nouveau dépôt
 
+Le nom du catalogue doit convenir aux trois outils : 1 à 64 lettres ASCII ou chiffres, avec des tirets uniquement à l’intérieur. Par exemple `acme-ops`, pas `acme.ops` ni `acme_ops`. Garde aussi `plugin@catalogue` dans la limite de 128 caractères.
+
 1. Confirme le propriétaire, le catalogue, le nom du plugin et son premier usage réel. Prépare le dossier du premier skill portable hors du dépôt cible, avec sa fiche et ses [essais](evaluation.md). Examine **tout** ce qui sera copié, y compris les exemples. Ne reprends pas de fichier client, de sauvegarde ou de configuration de poste.
 2. Depuis le répertoire de travail, crée le dépôt dans un chemin **inexistant**. Exemple avec un skill `point-actions` déjà prêt :
 

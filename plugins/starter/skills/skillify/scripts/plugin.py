@@ -19,7 +19,8 @@ SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
 # Convention du starter, pas une liste des politiques Codex possibles.
 CODEX_POLICY = {"installation": "AVAILABLE", "authentication": "ON_INSTALL"}
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
-MARKET = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9.-]{0,62}[A-Za-z0-9])?\Z")
+# Intersection des hôtes : Codex exclut les points, OMP les tirets bas.
+MARKET = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,62}[A-Za-z0-9])?\Z")
 
 
 class Erreur(Exception):
@@ -45,6 +46,12 @@ def texte(value, contexte):
 def slug(value, contexte):
     texte(value, contexte)
     exige(len(value) <= 64 and SLUG.fullmatch(value), f"{contexte} : slug minuscule attendu (64 caractères maximum)")
+    return value
+
+
+def marketplace(value):
+    texte(value, "marketplace")
+    exige(MARKET.fullmatch(value), "marketplace : 1 à 64 lettres ASCII ou chiffres, tirets intérieurs autorisés")
     return value
 
 
@@ -106,6 +113,8 @@ def revue(folder, needs, cases):
 
 def skill(folder, review=False):
     name = slug(folder.name, str(folder))
+    adapter = folder / "agents/openai.yaml"
+    exige(not adapter.exists(), f"{adapter} : réserver cette configuration à l’export Codex, hors du profil partagé")
     path = folder / "SKILL.md"
     try:
         lines = path.read_text(encoding="utf-8").splitlines()
@@ -151,8 +160,7 @@ def verifie(repo):
     claude_path = repo / ".claude-plugin/marketplace.json"
     codex_path = repo / ".agents/plugins/marketplace.json"
     claude, codex = charge(claude_path), charge(codex_path)
-    market = texte(claude.get("name"), f"{claude_path} : name")
-    exige(MARKET.fullmatch(market), f"{claude_path} : nom de marketplace invalide")
+    market = marketplace(claude.get("name"))
     exige(isinstance(claude.get("owner"), dict), f"{claude_path} : owner manquant")
     texte(claude["owner"].get("name"), f"{claude_path} : owner.name")
     exige(codex.get("name") == market, "Les noms des marketplaces divergent")
@@ -198,8 +206,7 @@ def ecrit(path, data):
 
 
 def initialise(args):
-    market = texte(args.marketplace, "marketplace")
-    exige(MARKET.fullmatch(market), "marketplace : nom invalide")
+    market = marketplace(args.marketplace)
     name = slug(args.plugin, "plugin")
     exige(len(name) + 1 + len(market) <= 128, "Identifiant plugin@marketplace trop long")
     owner = texte(args.owner, "owner")

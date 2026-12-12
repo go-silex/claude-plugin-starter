@@ -84,7 +84,9 @@ Résultat : `2026-03-05 | total : 4 | ouvertes : 3 | en retard : 1 | closes : 1`
 
 `bash scripts/check.sh` vérifie le starter, génère un plugin temporaire et exerce son script ainsi que les cas de refus. Le même contrôle tourne sur GitHub Actions. Pour un dépôt créé avec le générateur, exécutez `python3 "$outil" check <chemin-du-dépôt>` depuis cette copie du starter.
 
-`check` vérifie les conventions de ce starter : catalogues, manifestes, versions et profil portable d’équipe. Le catalogue Codex utilise `AVAILABLE` et `ON_INSTALL`. `check-skill <dossier>` contrôle un skill seul, repère les commandes locales usuelles d’après les extensions des scripts et affiche les essais à réaliser. Il ne valide ni la version ni les droits sur les postes cibles et n’exécute aucun fichier du skill examiné.
+`check` vérifie les conventions de ce starter : catalogues, manifestes, versions et profil portable d’équipe. Utilisez un nom de catalogue commun aux trois outils (`acme-ops`, pas `acme.ops`). Le catalogue Codex utilise `AVAILABLE` et `ON_INSTALL`. Isolez les réglages propres à un hôte, y compris `agents/openai.yaml`, dans les [exports dédiés](plugins/starter/skills/skillify/references/activation.md).
+
+`check-skill <dossier>` contrôle un skill seul, repère les commandes locales usuelles d’après les extensions des scripts et affiche les essais à réaliser. Il ne valide ni la version ni les droits sur les postes cibles et n’exécute aucun fichier du skill examiné.
 
 Faites essayer la demande attendue, l’intention voisine, le changement d’équipe et le cas bloquant. Contrôlez séparément la découverte, le résultat et l’absence d’action non autorisée. Un contrôle de structure réussi ne remplace pas ces essais.
 

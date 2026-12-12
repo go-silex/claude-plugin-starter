@@ -45,6 +45,30 @@ out.write_text(json.dumps(cases), encoding="utf-8")
 PY
 refuser 'demande dupliquée'
 
+# Une variante manuelle ne doit pas masquer le skill sur un seul des hôtes.
+cp examples/point-actions/evals/cases.json "$incomplet/evals/"
+mkdir "$incomplet/agents"
+printf 'policy:\n  allow_implicit_invocation: false\n' > "$incomplet/agents/openai.yaml"
+refuser 'agents/openai.yaml'
+if python3 "$outil" check-skill "$incomplet" 2> "$essai/erreur"; then
+  echo 'Variante manuelle déclarée portable' >&2; exit 1
+fi
+
+# Codex refuse les points dans le nom du catalogue, même si les noms concordent.
+if python3 "$outil" init "$essai/refus" --marketplace acme.ops --plugin pilotage \
+    --owner 'Équipe opérations' --description 'Préparer un comité' --skill examples/point-actions 2> "$essai/erreur"; then
+  echo 'Catalogue non installable créé' >&2; exit 1
+fi
+test ! -e "$essai/refus"
+cp -R "$cible" "$essai/catalogue-incompatible"
+for host in .claude-plugin .agents/plugins; do
+  sed 's/"equipe"/"acme.ops"/g' "$cible/$host/marketplace.json" > "$essai/catalogue-incompatible/$host/marketplace.json"
+done
+if python3 "$outil" check "$essai/catalogue-incompatible" 2> "$essai/erreur"; then
+  echo 'Nom de catalogue non portable accepté' >&2; exit 1
+fi
+grep -Fq 'marketplace' "$essai/erreur"
+
 # Une seconde création ne doit pas écraser le travail de l'équipe.
 skill="$cible/plugins/pilotage/skills/point-actions"
 printf '\nConsigne de test.\n' >> "$skill/SKILL.md"

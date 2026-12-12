@@ -25,6 +25,6 @@ policy:
   allow_implicit_invocation: false
 ```
 
-Ces options ne sont pas un champ universel du format [Agent Skills](https://agentskills.io/specification). Le répertoire partagé `plugins/<plugin>/skills/` du starter est réservé aux entrées portables détectables. `plugin.py init` traite ce parcours, pas les variantes manuelles.
+Ces options ne sont pas un champ universel du format [Agent Skills](https://agentskills.io/specification). Le répertoire partagé `plugins/<plugin>/skills/` du starter est réservé aux entrées portables détectables. Pour éviter qu’une configuration propre à un hôte y masque le skill, le profil partagé exclut tout `agents/openai.yaml`, même purement descriptif. Conserve ce fichier dans l’export Codex. Ne le supprime pas d’un skill manuel pour le faire passer en mode détectable.
 
 Pour une procédure manuelle sur plusieurs outils, conserve une source commune hors des dossiers découverts. Génère les variantes dans des exports séparés pour les cibles demandées, avec les fichiers de support et leurs chemins relatifs. Vérifie les deux essais sur chaque cible : la demande naturelle seule ne démarre rien, la commande explicite fonctionne. Si une cible ne permet pas de le prouver, indique-la comme non validée ; n’active pas la procédure par défaut.
