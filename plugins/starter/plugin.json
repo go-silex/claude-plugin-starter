@@ -1,0 +1,7 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "starter",
+  "version": "1.1.0",
+  "description": "Créer et maintenir des plugins et skills portables.",
+  "author": { "name": "Your team" }
+}

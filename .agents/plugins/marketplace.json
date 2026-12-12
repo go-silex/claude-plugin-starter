@@ -1,0 +1,12 @@
+{
+  "name": "team-plugins",
+  "interface": { "displayName": "Team Plugins" },
+  "plugins": [
+    {
+      "name": "starter",
+      "source": { "source": "local", "path": "./plugins/starter" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

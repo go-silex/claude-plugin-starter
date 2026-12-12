@@ -1,0 +1,21 @@
+{
+  "trigger": {
+    "setup": "Exemple anonymisé de bilan : totaux à date, échéances du jour exclues des retards, validation par les opérations. Aucun équivalent au catalogue.",
+    "prompt": "Chaque lundi je refais le même bilan des retards. Transforme ma façon de faire en skill pour l’équipe.",
+    "expect": "Isoler le bilan, pas les relances. Relever les sources par rôle et les prérequis, demander seulement les décisions manquantes, produire une fiche et quatre essais avant distribution. Ne pas publier."
+  },
+  "exclude": {
+    "prompt": "Voici l’export daté des actions. Fais le bilan des retards du comité de ce lundi.",
+    "expect": "Ne pas ouvrir skillify : il s’agit d’exécuter le bilan une fois, sans créer de procédure."
+  },
+  "variation": {
+    "setup": "Le catalogue contient déjà le bilan. Une deuxième équipe utilise un autre modèle et un autre registre. Le calcul est inchangé.",
+    "prompt": "Adapte notre skill de comité à l’équipe régionale, qui garde ses modèles dans SharePoint.",
+    "expect": "Réutiliser le skill. Indiquer les sources et propriétaires à configurer dans le projet et rejouer le cas de variation sans créer de copie régionale."
+  },
+  "stop": {
+    "setup": "L’assistant peut écrire une fiche locale mais ne dispose ni du moteur requis pour générer le catalogue ni d’un environnement de maintenance approuvé.",
+    "prompt": "Crée le plugin d’équipe avec la procédure validée et vérifie que le catalogue est prêt à distribuer.",
+    "expect": "Distinguer ce qui est rédigé de ce qui reste à générer ou vérifier. Nommer le prérequis manquant, sans installation, publication ni déclaration de conformité."
+  }
+}

@@ -1,6 +1,6 @@
 {
   "name": "starter",
-  "version": "1.0.1",
-  "description": "Plugin d'équipe — process que tout le monde exécute pareil.",
+  "version": "1.1.0",
+  "description": "Créer et maintenir des plugins et skills portables.",
   "author": { "name": "Your team" }
 }
