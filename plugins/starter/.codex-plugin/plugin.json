@@ -1,0 +1,7 @@
+{
+  "name": "starter",
+  "version": "1.1.0",
+  "description": "Créer et maintenir des plugins et skills portables.",
+  "author": { "name": "Your team" },
+  "skills": "./skills/"
+}

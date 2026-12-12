@@ -1,13 +1,12 @@
 {
   "name": "team-plugins",
-  "version": "1.0.0",
-  "description": "Catalogue de plugins Claude d'équipe — forker, renommer, ajouter vos skills.",
   "owner": { "name": "Your team" },
+  "metadata": { "description": "Catalogue de plugins d'équipe." },
   "plugins": [
     {
       "name": "starter",
-      "version": "1.0.1",
-      "description": "Socle : skill create-plugin + place pour vos process d'équipe.",
+      "version": "1.1.0",
+      "description": "Créer et maintenir des plugins et skills portables.",
       "source": "./plugins/starter",
       "category": "workflow"
     }
