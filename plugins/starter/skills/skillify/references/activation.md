@@ -17,7 +17,7 @@ Une phrase « uniquement sur demande » ne désactive pas la découverte. Utilis
 | Cible | À livrer pour un usage strictement manuel | Essai explicite |
 |---|---|---|
 | [Claude Code](https://code.claude.com/docs/en/skills#control-who-invokes-a-skill) | `disable-model-invocation: true` dans le frontmatter de la variante Claude. Pour une entrée de menu courte de plugin, `commands/<nom>.md` accepte aussi ce champ. | `/<plugin>:<nom>` |
-| [Codex](https://developers.openai.com/codex/skills) | Dans le dossier du skill, ajouter `agents/openai.yaml` avec le réglage ci-dessous. | `$nom` |
+| [Codex](https://developers.openai.com/codex/skills) | Dans le dossier du skill, ajouter `agents/openai.yaml` avec le réglage ci-dessous. | Taper `$` et sélectionner `<plugin>:<nom>` pour un plugin, `<nom>` pour un skill autonome. |
 | [OMP](https://omp.sh/docs/skills) | Pour un skill de projet `.omp/skills/<nom>/SKILL.md`, ajouter `hide: true` dans le frontmatter. Pour un simple raccourci, préférer un modèle de prompt. | `/skill:<nom>` pour le skill de projet |
 
 ```yaml

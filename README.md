@@ -36,7 +36,7 @@ codex plugin marketplace add go-silex/claude-plugin-starter
 codex plugin add starter@team-plugins
 ```
 
-Utilisez `$skillify`. Dans ChatGPT, vérifiez séparément les skills et connecteurs disponibles dans votre espace de travail.
+Tapez `$` puis sélectionnez `starter:skillify` dans le menu. Dans ChatGPT, vérifiez séparément les skills et connecteurs disponibles dans votre espace de travail.
 
 **OMP**
 
@@ -75,7 +75,7 @@ Résultat : `2026-03-05 | total : 4 | ouvertes : 3 | en retard : 1 | closes : 1`
 
 `bash scripts/check.sh` vérifie le starter, génère un plugin temporaire et exerce son script ainsi que les cas de refus. Le même contrôle tourne sur GitHub Actions. Pour un dépôt créé avec le générateur, exécutez `python3 "$outil" check <chemin-du-dépôt>` depuis cette copie du starter.
 
-Ce contrôle couvre **les conventions de ce starter**, pas toutes les variantes du standard : un dossier par plugin, nom et version cohérents, au moins un skill portable par plugin. Chaque `SKILL.md` comporte `name` (le nom du dossier) et `description` (une ligne de 250 caractères maximum, de préférence entre guillemets doubles JSON), puis des instructions non vides. Les clés propres à un hôte restent dans ses variantes. Vérifiez aussi l’installation et la sélection du skill dans chaque outil annoncé.
+Ce contrôle couvre **les conventions de ce starter**, pas toutes les variantes du standard : un dossier par plugin, nom et version cohérents, au moins un skill portable par plugin. Le catalogue Codex du starter utilise `AVAILABLE` et `ON_INSTALL`. Chaque `SKILL.md` comporte `name` (le nom du dossier) et `description` (une ligne de 250 caractères maximum, de préférence entre guillemets doubles JSON), puis des instructions non vides. Les clés propres à un hôte restent dans ses variantes. Vérifiez aussi l’installation et la sélection du skill dans chaque outil annoncé.
 
 Confiez la revue à un responsable du plugin. Lors d’une mise à jour, alignez les versions des manifestes et de l’entrée de catalogue versionnée, testez dans un profil distinct, puis informez l’équipe de la version à installer. L’ajout d’un plugin à un catalogue ne le rend pas privé.
 

@@ -15,6 +15,8 @@ from pathlib import Path
 
 
 SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
+# Convention du starter, pas une liste des politiques Codex possibles.
+CODEX_POLICY = {"installation": "AVAILABLE", "authentication": "ON_INSTALL"}
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 MARKET = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9.-]{0,62}[A-Za-z0-9])?\Z")
 
@@ -120,6 +122,8 @@ def verifie(repo):
         exige(entry.get("source") == expected, f"{name} : source Claude attendue : {expected}")
         source = codex_entries[name].get("source")
         exige(isinstance(source, dict) and source.get("source") == "local" and source.get("path") == expected, f"{name} : source Codex attendue : {expected}")
+        policy = codex_entries[name].get("policy")
+        exige(isinstance(policy, dict) and all(policy.get(key) == value for key, value in CODEX_POLICY.items()), f"{name} : policy Codex attendue selon la convention starter : AVAILABLE et ON_INSTALL")
         version = texte(entry.get("version"), f"{name} : version du catalogue")
         directory = repo / "plugins" / name
         for relative in ("plugin.json", "package.json", ".claude-plugin/plugin.json", ".codex-plugin/plugin.json"):
@@ -163,7 +167,7 @@ def initialise(args):
     source_resolved = source.resolve()
     repo_resolved = repo.resolve()
     exige(repo_resolved != source_resolved and source_resolved not in repo_resolved.parents, "Le dépôt ne peut pas être créé dans la skill source")
-    skill_name, count = skill(source)
+    skill_name, count = skill(source_resolved)
     for path in source.rglob("*"):
         exige(not path.is_symlink() and (path.is_dir() or path.is_file()), f"{path} : seuls les fichiers et dossiers ordinaires sont admis")
     try:
@@ -174,8 +178,8 @@ def initialise(args):
     root = repo / "plugins" / name
     common = {"name": name, "version": version, "description": description}
     author = {"name": owner}
-    ecrit(repo / ".claude-plugin/marketplace.json", {"name": market, "owner": author, "plugins": [{**common, "source": f"./plugins/{name}"}]})
-    ecrit(repo / ".agents/plugins/marketplace.json", {"name": market, "interface": {"displayName": market}, "plugins": [{"name": name, "source": {"source": "local", "path": f"./plugins/{name}"}, "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"}, "category": "Productivity"}]})
+    ecrit(repo / ".claude-plugin/marketplace.json", {"name": market, "owner": author, "metadata": {"description": description}, "plugins": [{**common, "source": f"./plugins/{name}"}]})
+    ecrit(repo / ".agents/plugins/marketplace.json", {"name": market, "interface": {"displayName": market}, "plugins": [{"name": name, "source": {"source": "local", "path": f"./plugins/{name}"}, "policy": CODEX_POLICY, "category": "Productivity"}]})
     ecrit(root / "plugin.json", {"$schema": SCHEMA, **common, "author": author})
     ecrit(root / "package.json", {**common, "omp": {}})
     ecrit(root / ".claude-plugin/plugin.json", {**common, "author": author})
