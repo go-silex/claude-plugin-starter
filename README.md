@@ -4,6 +4,14 @@ Vous préparez le même point chaque lundi ? Montrez à **Skillify** un exemple 
 
 > Chaque lundi, je compte les actions en retard, je reprends le modèle du comité et je prépare le point pour relecture. Fais-en un skill pour l’équipe. Le modèle reste chez la communication. Personne ne doit être relancé.
 
+## [Unkillable Skill Standard](plugins/starter/skills/skillify/references/standard.md)
+
+Un collègue doit pouvoir refaire le travail sans votre historique de chat. `skillify` part d’une exécution réussie et de ses corrections, vous interroge sur les choix métier, cherche un équivalent au catalogue, puis sépare la méthode de ce qui change d’une équipe à l’autre.
+
+Le standard pose sept questions, sans imposer sept rubriques. Pour distribuer un skill d’équipe, préparez sa fiche `SKILL.md` avec une ligne `**Prérequis :**` ou `**Needs:**` et ses [quatre essais](examples/point-actions/evals/cases.json) dans `evals/cases.json`. Les références, scripts et ressources techniques sont facultatifs. Pour migrer une fiche existante, ajoutez ces prérequis et essais **avant** de lancer `init` ou `check`.
+
+L’entretien et la rédaction ne demandent aucun langage installé. Avant d’ajouter un script sur les postes métier, vérifiez si l’assistant ou un connecteur autorisé suffit. Sinon, choisissez un moteur déjà disponible et justifiez les dépendances. Les outils de maintenance ci-dessous ne sont pas des prérequis pour tous les skills créés.
+
 ## Où mettre quoi ?
 
 | Ce qui change | Qui le maintient | Où |
@@ -49,10 +57,11 @@ Utilisez `/skill:skillify`. Pour vérifier la découverte depuis le projet, cons
 
 ## Essayer sans compte ni connecteur
 
-Depuis un clone du dépôt, avec Python 3.7 ou plus récent, créez un catalogue local contenant un seul skill métier. Aucun appel réseau, aucune donnée réelle. Le dossier `demo-equipe` ne doit pas déjà exister.
+Depuis un clone du dépôt, vérifiez `python3 --version` (3.7+ sans paquet tiers). Sous Windows, si `py -3 --version` convient, utilisez `py -3` à la place de `python3`. Les commandes ci-dessous sont en syntaxe shell. Le générateur et l’exemple de calcul CSV utilisent chacun Python ; le plugin généré n’impose pas Python aux procédures rédactionnelles. Aucun appel réseau, aucune donnée réelle. Le dossier `demo-equipe` ne doit pas déjà exister.
 
 ```sh
 outil=plugins/starter/skills/skillify/scripts/plugin.py
+python3 "$outil" check-skill examples/point-actions
 python3 "$outil" init demo-equipe --marketplace equipe --plugin pilotage \
   --owner 'Équipe opérations' --description 'Préparer un comité' \
   --skill examples/point-actions
@@ -75,7 +84,9 @@ Résultat : `2026-03-05 | total : 4 | ouvertes : 3 | en retard : 1 | closes : 1`
 
 `bash scripts/check.sh` vérifie le starter, génère un plugin temporaire et exerce son script ainsi que les cas de refus. Le même contrôle tourne sur GitHub Actions. Pour un dépôt créé avec le générateur, exécutez `python3 "$outil" check <chemin-du-dépôt>` depuis cette copie du starter.
 
-Ce contrôle couvre **les conventions de ce starter**, pas toutes les variantes du standard : un dossier par plugin, nom et version cohérents, au moins un skill portable par plugin. Le catalogue Codex du starter utilise `AVAILABLE` et `ON_INSTALL`. Chaque `SKILL.md` comporte `name` (le nom du dossier) et `description` (une ligne de 250 caractères maximum, de préférence entre guillemets doubles JSON), puis des instructions non vides. Les clés propres à un hôte restent dans ses variantes. Vérifiez aussi l’installation et la sélection du skill dans chaque outil annoncé.
+`check` vérifie les conventions de ce starter : catalogues, manifestes, versions et profil portable d’équipe. Le catalogue Codex utilise `AVAILABLE` et `ON_INSTALL`. `check-skill <dossier>` contrôle un skill seul, repère les commandes locales usuelles d’après les extensions des scripts et affiche les essais à réaliser. Il ne valide ni la version ni les droits sur les postes cibles et n’exécute aucun fichier du skill examiné.
+
+Faites essayer la demande attendue, l’intention voisine, le changement d’équipe et le cas bloquant. Contrôlez séparément la découverte, le résultat et l’absence d’action non autorisée. Un contrôle de structure réussi ne remplace pas ces essais.
 
 Confiez la revue à un responsable du plugin. Lors d’une mise à jour, alignez les versions des manifestes et de l’entrée de catalogue versionnée, testez dans un profil distinct, puis informez l’équipe de la version à installer. L’ajout d’un plugin à un catalogue ne le rend pas privé.
 

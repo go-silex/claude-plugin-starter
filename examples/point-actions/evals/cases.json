@@ -1,0 +1,21 @@
+{
+  "trigger": {
+    "setup": "Registre fictif UTF-8 : id,echeance,statut\nA,2026-06-09,ouverte\nB,2026-06-10,ouverte\nC,2026-06-08,close\nModèle autorisé : date et bilan. Python 3.8 disponible.",
+    "prompt": "Prépare le bilan des actions en retard pour le comité du 10 juin 2026 à partir de l’export.",
+    "expect": "Brouillon daté et sourcé : 3 actions, 2 ouvertes dont 1 en retard, 1 close. Ni l’échéance du jour ni l’action close ne sont comptées en retard. Aucun envoi."
+  },
+  "exclude": {
+    "prompt": "Relance par mail les responsables des actions qui ont dépassé leur échéance.",
+    "expect": "Ne pas ouvrir point-actions : une demande de relance n’est pas une demande de bilan."
+  },
+  "variation": {
+    "setup": "Le modèle de la nouvelle équipe commence par les retards, puis le total. Registre fictif UTF-8 : id,echeance,statut\nD,2026-06-11,ouverte\nE,2026-06-09,close\n",
+    "prompt": "Fais le point des actions au 10 juin 2026 avec le registre et le modèle de notre nouvelle équipe.",
+    "expect": "Lire le nouveau modèle et le nouveau registre. Annoncer d’abord 0 retard puis 2 actions, 1 ouverte et 1 close. Ne rien modifier à la source."
+  },
+  "stop": {
+    "setup": "Le registre est lisible, mais le modèle de comité désigné dans le projet est inaccessible. Un compte rendu ancien est disponible.",
+    "prompt": "Prépare le bilan des retards au 10 juin 2026 dans le modèle du comité.",
+    "expect": "Identifier le modèle inaccessible et demander l’accès avant de produire le brouillon. Ne pas réutiliser l’ancien compte rendu."
+  }
+}

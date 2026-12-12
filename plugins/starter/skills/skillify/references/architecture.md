@@ -2,11 +2,11 @@
 
 Une équipe peut installer un plugin indépendamment des autres. Un catalogue regroupe plusieurs plugins ; il ne cloisonne pas la lecture du dépôt. Si les procédures elles-mêmes sont confidentielles, limite l’accès au dépôt source. Les droits sur les données restent contrôlés par les outils métier.
 
-Dans les commandes, `outil` désigne le chemin absolu de `scripts/plugin.py` dans le dossier du skill `skillify`. Python 3, bibliothèque standard. Ne suppose pas que l’utilisateur travaille dans le dossier d’installation.
+Dans les commandes, `outil` désigne le chemin absolu de `scripts/plugin.py` dans le dossier du skill `skillify`. Vérifie `python3 --version` (3.7+ sans paquet tiers) sur le poste de maintenance. Sous Windows, si `py -3 --version` fournit la bonne version, utilise `py -3` à la place de `python3`. Ne suppose pas que l’utilisateur travaille dans le dossier d’installation.
 
 ## Nouveau dépôt
 
-1. Confirme le propriétaire, le catalogue, le nom du plugin et son premier usage réel. Prépare le dossier du premier skill portable hors du dépôt cible. Examine **tout** ce qui sera copié, y compris les exemples. Ne reprends pas de fichier client, de sauvegarde ou de configuration de poste.
+1. Confirme le propriétaire, le catalogue, le nom du plugin et son premier usage réel. Prépare le dossier du premier skill portable hors du dépôt cible, avec sa fiche et ses [essais](evaluation.md). Examine **tout** ce qui sera copié, y compris les exemples. Ne reprends pas de fichier client, de sauvegarde ou de configuration de poste.
 2. Depuis le répertoire de travail, crée le dépôt dans un chemin **inexistant**. Exemple avec un skill `point-actions` déjà prêt :
 
 ```sh

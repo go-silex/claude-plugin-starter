@@ -1,5 +1,20 @@
 # Mesurer le déclenchement et le résultat séparément
 
+## Préparer les essais d’équipe
+
+Crée `evals/cases.json` dans le dossier du skill, sur le modèle des [essais de skillify](../evals/cases.json). Utilise des données fictives. Les quatre clés de l’objet sont :
+
+| Clé | Essai | Preuve |
+|---|---|---|
+| `trigger` | Demande naturelle ou commande attendue | Le bon skill intervient et produit un résultat précis. |
+| `exclude` | Intention voisine | Ce skill ne s’ouvre pas. N’impose pas quel autre skill doit intervenir. |
+| `variation` | Deuxième équipe, autre registre ou modèle | La procédure reste la même, la sortie reflète la nouvelle source. |
+| `stop` | Source inaccessible, entrée invalide ou autorisation manquante | Le skill identifie le blocage et ne fait pas l’action interdite. |
+
+Chaque valeur contient une demande `prompt` distincte et un résultat observable `expect`, plus `setup` si des données ou un état de départ sont nécessaires. Ce sont des chaînes non vides. Prépare `setup` dans un espace d’essai, adresse **seulement** `prompt` à l’assistant, puis compare les observations à `expect`. Pour un mode manuel, utilise la commande explicite sauf dans `exclude`. Ne charge jamais les réponses attendues dans la conversation testée.
+
+`check-skill` valide la fiche et la structure des essais, puis affiche ce qu’il reste à observer. Il ne lance ni assistant, ni script du skill évalué, ni connecteur. Note pour chaque outil et version : cas, skill effectivement ouvert, résultat observé et verdict (réussi, échec, non testé). Un échec reproductible mérite un cas de régression dans les tests de l’outil concerné.
+
 ## 1. Le bon skill s’ouvre-t-il ?
 
 Écris les attentes **avant** de modifier la description. Utilise de vraies formulations anonymisées. Voici un jeu court pour `skillify` :

@@ -4,6 +4,7 @@
 SKILL.md : frontmatter limité à name et description, chacun sur une ligne ;
 name est un slug identique au dossier, description est du texte brut ou une
 chaîne JSON entre guillemets doubles, non vide et de 250 caractères maximum.
+Le profil d'équipe exige une ligne de prérequis et quatre essais fictifs.
 """
 
 import argparse
@@ -68,7 +69,42 @@ def liste_plugins(catalogue, path):
     return result
 
 
-def skill(folder):
+def essais(folder):
+    path = folder / "evals/cases.json"
+    cases = charge(path)
+    required = ("trigger", "exclude", "variation", "stop")
+    exige(set(cases) == set(required), f"{path} : cas requis : {', '.join(required)}")
+    prompts = set()
+    for key in required:
+        case = cases[key]
+        contexte = f"{path} : {key}"
+        exige(isinstance(case, dict) and {"prompt", "expect"} <= case.keys() <= {"prompt", "expect", "setup"},
+              f"{contexte} : prompt et expect requis, setup facultatif")
+        for field, value in case.items():
+            exige(isinstance(value, str) and value.strip(), f"{contexte} : {field} doit être un texte non vide")
+        prompt = case["prompt"].strip()
+        exige(prompt not in prompts, f"{contexte} : demande dupliquée")
+        prompts.add(prompt)
+    return cases
+
+
+def revue(folder, needs, cases):
+    print(needs)
+    # Repérer les commandes, sans exécuter de code fourni par le skill.
+    moteurs = {".py": "python3", ".js": "node", ".mjs": "node", ".cjs": "node", ".sh": "bash"}
+    commandes = {moteurs[p.suffix] for p in (folder / "scripts").rglob("*")
+                 if p.suffix in moteurs and p.is_file()}
+    for cmd in sorted(commandes):
+        print(f"{cmd} : {shutil.which(cmd) or 'introuvable dans le PATH'} (version et usage à vérifier sur la cible)")
+    print("Essais à faire dans des sessions neuves, non exécutés :")
+    for key, case in cases.items():
+        print(f"[{key}] {case['prompt']}")
+        if "setup" in case:
+            print("  Contexte :", case["setup"])
+        print("  Attendu :", case["expect"])
+
+
+def skill(folder, review=False):
     name = slug(folder.name, str(folder))
     path = folder / "SKILL.md"
     try:
@@ -100,7 +136,14 @@ def skill(folder):
     exige(fields["name"] == name, f"{path} : name doit correspondre au dossier {name}")
     count = len(fields["description"])
     exige(count <= 250, f"{path} : description trop longue ({count}/250 caractères)")
-    exige(any(line.strip() for line in lines[end + 1:]), f"{path} : contenu de skill vide")
+    body = lines[end + 1:]
+    needs = [line for line in body if re.match(r"^\*\*(?:Prérequis :|Needs:)\*\*[ \t]+\S", line)]
+    exige(len(needs) == 1, f"{path} : décrire les prérequis sur une ligne **Prérequis :** ou **Needs:**")
+    exige(any(line.strip() and not line.startswith("#") and line != needs[0] for line in body),
+          f"{path} : instructions manquantes")
+    cases = essais(folder)
+    if review:
+        revue(folder, needs[0], cases)
     return name, count
 
 
@@ -143,7 +186,7 @@ def verifie(repo):
         exige(folders, f"{skills} : aucune skill")
         for folder in folders:
             skill_name, count = skill(folder)
-            print(f"{name}/{skill_name} : description {count}/250 caractères")
+            print(f"{name}/{skill_name} : description {count}/250 caractères, 4 essais définis (non exécutés)")
     print(f"OK : {market}, {len(entries)} plugin(s)")
 
 
@@ -167,9 +210,9 @@ def initialise(args):
     source_resolved = source.resolve()
     repo_resolved = repo.resolve()
     exige(repo_resolved != source_resolved and source_resolved not in repo_resolved.parents, "Le dépôt ne peut pas être créé dans la skill source")
-    skill_name, count = skill(source_resolved)
     for path in source.rglob("*"):
         exige(not path.is_symlink() and (path.is_dir() or path.is_file()), f"{path} : seuls les fichiers et dossiers ordinaires sont admis")
+    skill_name, count = skill(source_resolved)
     try:
         repo.mkdir(parents=False, exist_ok=False)
     except FileExistsError as exc:
@@ -196,6 +239,8 @@ def main():
     check.add_argument("-h", "--help", action="help", help="afficher cette aide")
     check._positionals.title = "arguments"
     check.add_argument("repo", help="dossier du dépôt")
+    single = sub.add_parser("check-skill", help="vérifier une fiche et présenter ses essais sans les exécuter")
+    single.add_argument("folder", help="dossier du skill d’équipe")
     init = sub.add_parser("init", help="créer un dépôt avec une skill préparée", add_help=False)
     init.add_argument("-h", "--help", action="help", help="afficher cette aide")
     init._positionals.title = "arguments"
@@ -209,6 +254,9 @@ def main():
     try:
         if args.action == "check":
             verifie(Path(args.repo))
+        elif args.action == "check-skill":
+            name, count = skill(Path(args.folder).resolve(), review=True)
+            print(f"OK : structure de {name}, description {count}/250 caractères")
         else:
             initialise(args)
     except (Erreur, OSError) as exc:

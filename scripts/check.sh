@@ -14,6 +14,36 @@ creer() {
 }
 creer
 python3 "$outil" check "$cible"
+python3 "$outil" check-skill "$cible/plugins/pilotage/skills/point-actions"
+
+# Une procédure sans prérequis ou dont les essais sont inutilisables ne doit
+# pas produire un catalogue, même partiel.
+cp -R examples/point-actions "$essai/"
+incomplet="$essai/point-actions"
+refuser() {
+  if python3 "$outil" init "$essai/refus" --marketplace equipe --plugin pilotage \
+      --owner 'Équipe opérations' --description 'Préparer un comité' --skill "$incomplet" 2> "$essai/erreur"; then
+    echo "Skill incomplet accepté : $1" >&2; exit 1
+  fi
+  grep -Fq "$1" "$essai/erreur"
+  test ! -e "$essai/refus"
+}
+sed '/^\*\*Prérequis/d' examples/point-actions/SKILL.md > "$incomplet/SKILL.md"
+refuser 'prérequis'
+cp examples/point-actions/SKILL.md "$incomplet/"
+mv "$incomplet/evals/cases.json" "$essai/cas"
+refuser 'cases.json'
+printf '{}\n' > "$incomplet/evals/cases.json"
+refuser 'cas requis'
+python3 - "$essai/cas" "$incomplet/evals/cases.json" <<'PY'
+import json, sys
+from pathlib import Path
+src, out = map(Path, sys.argv[1:])
+cases = json.loads(src.read_text(encoding="utf-8"))
+cases["exclude"]["prompt"] = cases["trigger"]["prompt"]
+out.write_text(json.dumps(cases), encoding="utf-8")
+PY
+refuser 'demande dupliquée'
 
 # Une seconde création ne doit pas écraser le travail de l'équipe.
 skill="$cible/plugins/pilotage/skills/point-actions"
